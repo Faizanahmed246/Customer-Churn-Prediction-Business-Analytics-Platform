@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer Churn Prediction | zannAI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">zA</div>
+        <div>
+          <p class="eyebrow">Customer intelligence</p>
+          <h1>Customer Churn Prediction</h1>
+        </div>
+      </div>
+      <div class="model-status" aria-live="polite">
+        <span id="model-accuracy">Model loading</span>
+        <span id="model-auc">zannAI ready</span>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <section class="tool-panel customer-panel" aria-labelledby="profile-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Prediction input</p>
+            <h2 id="profile-title">Customer Profile</h2>
+          </div>
+          <button class="icon-button" type="button" id="reset-profile" title="Reset profile" aria-label="Reset profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v6h6" />
+              <path d="M20 20v-6h-6" />
+              <path d="M20 9a8 8 0 0 0-13.5-3.5L4 8" />
+              <path d="M4 15a8 8 0 0 0 13.5 3.5L20 16" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="profile-tabs" role="group" aria-label="Sample profiles">
+          <button type="button" data-profile="atRisk" class="tab-button active">At-risk</button>
+          <button type="button" data-profile="loyal" class="tab-button">Loyal</button>
+          <button type="button" data-profile="newFiber" class="tab-button">New fiber</button>
+        </div>
+
+        <form id="customer-form">
+          <div id="numeric-controls" class="numeric-grid"></div>
+          <div id="category-controls" class="select-grid"></div>
+          <div id="binary-controls" class="toggle-grid"></div>
+
+          <div class="button-row">
+            <button class="primary-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19V5" />
+                <path d="M4 19h16" />
+                <path d="M8 15l3-4 3 2 4-6" />
+              </svg>
+              Predict churn
+            </button>
+            <button class="ghost-button" type="button" id="score-batch">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 5h14v14H5z" />
+                <path d="M5 10h14" />
+                <path d="M10 5v14" />
+              </svg>
+              Score batch
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="prediction-panel" aria-labelledby="risk-title">
+        <div class="risk-summary">
+          <div>
+            <p class="eyebrow">Live score</p>
+            <h2 id="risk-title">Churn Risk</h2>
+            <p id="risk-caption" class="risk-caption">Waiting for score</p>
+          </div>
+          <div class="risk-dial" id="risk-dial" aria-label="Churn risk percentage">
+            <div class="risk-core">
+              <span id="risk-percent">--%</span>
+              <small id="risk-level">Pending</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-strip">
+          <div>
+            <span>Accuracy</span>
+            <strong id="metric-accuracy">--</strong>
+          </div>
+          <div>
+            <span>F1 score</span>
+            <strong id="metric-f1">--</strong>
+          </div>
+          <div>
+            <span>ROC AUC</span>
+            <strong id="metric-auc">--</strong>
+          </div>
+        </div>
+
+        <div class="split-area">
+          <div>
+            <div class="section-heading">
+              <h3>Top Drivers</h3>
+            </div>
+            <div id="drivers-list" class="drivers-list"></div>
+          </div>
+          <div>
+            <div class="section-heading">
+              <h3>Retention Actions</h3>
+            </div>
+            <div id="recommendations-list" class="actions-list"></div>
+          </div>
+        </div>
+
+        <div class="scenario-bar" role="group" aria-label="Scenario actions">
+          <button type="button" data-scenario="autopay">Auto-pay</button>
+          <button type="button" data-scenario="contract">One-year plan</button>
+          <button type="button" data-scenario="support">Support save</button>
+          <button type="button" data-scenario="bundle">Security bundle</button>
+        </div>
+      </section>
+
+      <aside class="assistant-panel" aria-labelledby="assistant-title">
+        <div class="panel-heading">
+          <div class="assistant-brand">
+            <div class="assistant-avatar" aria-hidden="true">z</div>
+            <div>
+              <p class="eyebrow">AI assistant</p>
+              <h2 id="assistant-title">zannAI</h2>
+            </div>
+          </div>
+          <button class="icon-button" type="button" id="clear-chat" title="Clear chat" aria-label="Clear chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M6 6l1 14h10l1-14" />
+              <path d="M10 11v5" />
+              <path d="M14 11v5" />
+            </svg>
+          </button>
+        </div>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <div class="prompt-row">
+          <button type="button" data-prompt="Explain the churn score">Explain</button>
+          <button type="button" data-prompt="Create a retention plan">Plan</button>
+          <button type="button" data-prompt="What if we change the account?">What if</button>
+        </div>
+        <form id="assistant-form" class="assistant-form">
+          <label for="assistant-input" class="sr-only">Ask zannAI</label>
+          <input id="assistant-input" name="message" autocomplete="off" placeholder="Ask zannAI about this customer" />
+          <button type="submit" title="Send" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12l16-8-5 16-3-6-8-2z" />
+            </svg>
+          </button>
+        </form>
+      </aside>
+
+      <section class="batch-panel" aria-labelledby="batch-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Portfolio</p>
+            <h2 id="batch-title">Batch Scoring</h2>
+          </div>
+          <button class="ghost-button" type="button" id="download-batch">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            CSV
+          </button>
+        </div>
+        <div class="batch-grid">
+          <div class="portfolio-chart">
+            <canvas id="segment-chart" width="420" height="180" aria-label="Batch risk distribution"></canvas>
+          </div>
+          <div class="batch-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Risk</th>
+                  <th>Probability</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="batch-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

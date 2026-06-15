@@ -1,0 +1,285 @@
+{
+  "version": "1.0",
+  "algorithm": "Standard-library logistic regression",
+  "trained_on_rows": 1248,
+  "tested_on_rows": 352,
+  "feature_names": [
+    "tenure_months",
+    "monthly_charges",
+    "support_tickets",
+    "late_payments",
+    "satisfaction_score",
+    "usage_gb",
+    "contract=Month-to-month",
+    "contract=One year",
+    "contract=Two year",
+    "internet_service=DSL",
+    "internet_service=Fiber optic",
+    "internet_service=None",
+    "payment_method=Bank transfer",
+    "payment_method=Credit card",
+    "payment_method=Electronic check",
+    "payment_method=Mailed check",
+    "online_security=Yes",
+    "online_security=No",
+    "online_security=No internet service",
+    "tech_support=Yes",
+    "tech_support=No",
+    "tech_support=No internet service",
+    "senior_citizen",
+    "partner",
+    "dependents",
+    "paperless_billing",
+    "auto_pay"
+  ],
+  "weights": [
+    -0.8288500687523457,
+    0.5261450135127118,
+    0.35462234616828203,
+    0.25476883469749695,
+    -0.5056868078260582,
+    0.14900139607902857,
+    0.6906934993591606,
+    -0.7750043248847529,
+    -0.6946309589988706,
+    -0.3866252557421006,
+    -0.04963363753311675,
+    -0.3426828912492456,
+    -0.2369903565428664,
+    -0.4393299656866683,
+    0.17668719376513706,
+    -0.2793086560600658,
+    -0.6179197266308448,
+    0.18166083335562638,
+    -0.3426828912492456,
+    -0.7195970485457007,
+    0.28333815527048384,
+    -0.3426828912492456,
+    0.17629984482815894,
+    -0.3120330699282439,
+    -0.26340695574708967,
+    -0.14686985209764,
+    -0.05784946019410905
+  ],
+  "intercept": -0.8600329230290653,
+  "numeric_stats": {
+    "tenure_months": {
+      "mean": 31.505608974358974,
+      "std": 15.208538655195841
+    },
+    "monthly_charges": {
+      "mean": 70.45758012820512,
+      "std": 25.97071374663402
+    },
+    "support_tickets": {
+      "mean": 1.2756410256410255,
+      "std": 1.6367130833751087
+    },
+    "late_payments": {
+      "mean": 0.9126602564102564,
+      "std": 1.3514830315524842
+    },
+    "satisfaction_score": {
+      "mean": 6.8107371794871785,
+      "std": 1.7732783546959203
+    },
+    "usage_gb": {
+      "mean": 275.9963942307692,
+      "std": 204.18828594414057
+    }
+  },
+  "schema": {
+    "numeric": {
+      "tenure_months": {
+        "label": "Tenure",
+        "unit": "months",
+        "min": 0,
+        "max": 72,
+        "default": 18
+      },
+      "monthly_charges": {
+        "label": "Monthly charges",
+        "unit": "USD",
+        "min": 20,
+        "max": 130,
+        "default": 79
+      },
+      "support_tickets": {
+        "label": "Support tickets",
+        "unit": "last 90 days",
+        "min": 0,
+        "max": 12,
+        "default": 2
+      },
+      "late_payments": {
+        "label": "Late payments",
+        "unit": "last year",
+        "min": 0,
+        "max": 8,
+        "default": 1
+      },
+      "satisfaction_score": {
+        "label": "Satisfaction",
+        "unit": "1-10",
+        "min": 1,
+        "max": 10,
+        "default": 6
+      },
+      "usage_gb": {
+        "label": "Data usage",
+        "unit": "GB/month",
+        "min": 0,
+        "max": 1000,
+        "default": 280
+      }
+    },
+    "categorical": {
+      "contract": {
+        "label": "Contract",
+        "options": [
+          "Month-to-month",
+          "One year",
+          "Two year"
+        ],
+        "default": "Month-to-month"
+      },
+      "internet_service": {
+        "label": "Internet service",
+        "options": [
+          "DSL",
+          "Fiber optic",
+          "None"
+        ],
+        "default": "Fiber optic"
+      },
+      "payment_method": {
+        "label": "Payment method",
+        "options": [
+          "Bank transfer",
+          "Credit card",
+          "Electronic check",
+          "Mailed check"
+        ],
+        "default": "Electronic check"
+      },
+      "online_security": {
+        "label": "Online security",
+        "options": [
+          "Yes",
+          "No",
+          "No internet service"
+        ],
+        "default": "No"
+      },
+      "tech_support": {
+        "label": "Tech support",
+        "options": [
+          "Yes",
+          "No",
+          "No internet service"
+        ],
+        "default": "No"
+      }
+    },
+    "binary": {
+      "senior_citizen": {
+        "label": "Senior citizen",
+        "default": 0
+      },
+      "partner": {
+        "label": "Has partner",
+        "default": 0
+      },
+      "dependents": {
+        "label": "Has dependents",
+        "default": 0
+      },
+      "paperless_billing": {
+        "label": "Paperless billing",
+        "default": 1
+      },
+      "auto_pay": {
+        "label": "Auto-pay enabled",
+        "default": 0
+      }
+    }
+  },
+  "metrics": {
+    "accuracy": 0.8409,
+    "precision": 0.75,
+    "recall": 0.4756,
+    "f1": 0.5821,
+    "roc_auc": 0.87,
+    "test_churn_rate": 0.233
+  },
+  "train_metrics": {
+    "accuracy": 0.8438,
+    "precision": 0.7407,
+    "recall": 0.4895,
+    "f1": 0.5895,
+    "roc_auc": 0.8682,
+    "test_churn_rate": 0.2292
+  },
+  "top_importances": [
+    {
+      "feature": "tenure_months",
+      "weight": -0.82885,
+      "abs_weight": 0.82885
+    },
+    {
+      "feature": "contract=One year",
+      "weight": -0.775,
+      "abs_weight": 0.775
+    },
+    {
+      "feature": "tech_support=Yes",
+      "weight": -0.7196,
+      "abs_weight": 0.7196
+    },
+    {
+      "feature": "contract=Two year",
+      "weight": -0.69463,
+      "abs_weight": 0.69463
+    },
+    {
+      "feature": "contract=Month-to-month",
+      "weight": 0.69069,
+      "abs_weight": 0.69069
+    },
+    {
+      "feature": "online_security=Yes",
+      "weight": -0.61792,
+      "abs_weight": 0.61792
+    },
+    {
+      "feature": "monthly_charges",
+      "weight": 0.52615,
+      "abs_weight": 0.52615
+    },
+    {
+      "feature": "satisfaction_score",
+      "weight": -0.50569,
+      "abs_weight": 0.50569
+    },
+    {
+      "feature": "payment_method=Credit card",
+      "weight": -0.43933,
+      "abs_weight": 0.43933
+    },
+    {
+      "feature": "internet_service=DSL",
+      "weight": -0.38663,
+      "abs_weight": 0.38663
+    },
+    {
+      "feature": "support_tickets",
+      "weight": 0.35462,
+      "abs_weight": 0.35462
+    },
+    {
+      "feature": "internet_service=None",
+      "weight": -0.34268,
+      "abs_weight": 0.34268
+    }
+  ]
+}
